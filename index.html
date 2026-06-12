@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Agro<span>Sustentável</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>O equilíbrio perfeito entre a alta produtividade do campo e a preservação do meio ambiente.</p>
+            <a href="#pilares" class="btn">Conheça as Práticas</a>
+        </div>
+    </section>
+
+    <section id="pilares" class="pilares-section">
+        <div class="container">
+            <h2>Os Pilares da Produção Verde</h2>
+            <p class="section-subtitle">Como a tecnologia e a consciência estão transformando o campo</p>
+            
+            <div class="grid-pilares">
+                <div class="card">
+                    <div class="icon">🌱</div>
+                    <h3>Tecnologia de Precisão</h3>
+                    <p>Uso de drones e IA para aplicar insumos no local certo, reduzindo o desperdício de água e defensivos.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🔄</div>
+                    <h3>Plantio Direto & ILPF</h3>
+                    <p>Integração Lavoura-Pecuária-Floresta que recupera o solo, sequestra carbono e protege a biodiversidade.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">💧</div>
+                    <h3>Preservação Legal</h3>
+                    <p>Respeito às APPs e Reservas Legais, garantindo a segurança hídrica e a sobrevivência da fauna local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contacto-section">
+        <div class="container-small">
+            <h2>Faça Parte Desse Futuro</h2>
+            <p>Inscreva-se para receber novidades sobre o agronegócio sustentável.</p>
+            <form id="agroForm">
+                <input type="text" id="nome" placeholder="Seu Nome" required>
+                <input type="email" id="email" placeholder="Seu Melhor E-mail" required>
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+            <div id="mensagemSucesso" class="hidden">Obrigado! Sua mensagem foi enviada com sucesso.</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AgroSustentável. Cultivando o amanhã, hoje.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("agroForm");
+    const mensagemSucesso = document.getElementById("mensagemSucesso");
+
+    form.addEventListener("submit", function(event) {
+        // Impede a página de recarregar
+        event.preventDefault();
+
+        // Pega os valores digitados (pronto para enviar para um servidor no futuro)
+        const nome = document.getElementById("nome").value;
+        const email = document.getElementById("email").value;
+
+        console.log(`Novo cadastro: Nome: ${nome}, E-mail: ${email}`);
+
+        // Mostra a mensagem de sucesso
+        mensagemSucesso.classList.remove("hidden");
+
+        // Limpa o formulário
+        form.reset();
+
+        // Esconde a mensagem de sucesso depois de 4 segundos
+        setTimeout(() => {
+            mensagemSucesso.classList.add("hidden");
+        }, 4000);
+    });
+});
